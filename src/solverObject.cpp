@@ -145,13 +145,13 @@ void solverObject::solveSystem(){
 
 void solverObject::visualizeSolution(){
     if(method == 0){
-        system("rm ../PenaltySolution.eps");
+        system("rm ../PenaltySolution.pdf");
         system("../src/scripts/visualizePenaltySolution");
-        system("open ../PenaltySolution.eps");
+        system("open ../PenaltySolution.pdf");
     }
     else {
-        system("rm ../LagrangeSolution.eps");
+        system("rm ../LagrangeSolution.pdf");
         system("../src/scripts/visualizeLagrangeSolution");
-        system("open ../LagrangeSolution.eps");
+        system("open ../LagrangeSolution.pdf");
     }
 }

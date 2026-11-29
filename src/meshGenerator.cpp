@@ -226,9 +226,9 @@ void meshGenerator::twoDimensionalMesh() {
         CNEWoutputFile << meshPointsArray[j] << " " << meshPointsArray[j+1] << " " << meshPointsArray[j+2] << " --- " << j/3 << std::endl;
     }
     CNEWoutputFile.close();*/
-    system("rm ../Mesh.eps");
+    system("rm ../Mesh.pdf");
     system("../src/scripts/visualizeMesh");
-    system("open ../Mesh.eps");
+    system("open ../Mesh.pdf");
 }
 
 

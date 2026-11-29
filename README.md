@@ -78,8 +78,17 @@ cd build
 ./test_meshgenerator   # 2D mesh:   needs a 4-point inputFile.txt
 ```
 
-Both use `inputFile.txt`, so switch its contents depending on which
-program you run (see below).
+`test_meshgenerator` also takes the input file as an argument, so you can
+run it on the example in `test_data/` without copying anything:
+
+```bash
+cd build
+./test_meshgenerator ../test_data/inputFile_quad.txt
+```
+
+`test_data/` holds example inputs: `inputFile.txt` and
+`borderConditions.txt` for the solver, and `inputFile_quad.txt` for the
+mesh generator.
 
 ### Input files (project root)
 
@@ -135,14 +144,14 @@ Each line describes `alpha · u + beta · K · u' = gamma` at node `node`
 ### Plotting
 
 When they finish, the programs run a gnuplot script from `src/scripts/`
-and open the resulting `.eps` file with `open` (macOS):
+and open the resulting `.pdf` file with `open` (macOS):
 
 | Script | Plots | Writes |
 |--------|-------|--------|
-| `visualizePenaltySolution`  | `Solution.txt` (penalty method)  | `PenaltySolution.eps` |
-| `visualizeLagrangeSolution` | `Solution.txt` (Lagrange method) | `LagrangeSolution.eps` |
-| `visualizeMesh`             | `Mesh.txt`, as points            | `Mesh.eps` |
-| `visualizeMesh3D`           | `Mesh.txt`, as a 3D wireframe (not called by the code) | `Mesh.eps` |
+| `visualizePenaltySolution`  | `Solution.txt` (penalty method)  | `PenaltySolution.pdf` |
+| `visualizeLagrangeSolution` | `Solution.txt` (Lagrange method) | `LagrangeSolution.pdf` |
+| `visualizeMesh`             | `Mesh.txt`, as points            | `Mesh.pdf` |
+| `visualizeMesh3D`           | `Mesh.txt`, as a 3D wireframe (not called by the code) | `Mesh.pdf` |
 
 The scripts read and write files in the folder `datadir`, which defaults
 to `..`, the project root when run from `build/`. To run one by hand

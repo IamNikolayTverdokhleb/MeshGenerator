@@ -9,5 +9,8 @@ Mesh.txt
 MeshInfo.txt
 Solution.txt
 *.eps
+Mesh.pdf
+PenaltySolution.pdf
+LagrangeSolution.pdf
 
 .DS_Store

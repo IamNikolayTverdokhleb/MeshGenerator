@@ -4,9 +4,9 @@
 # Override with: gnuplot -e "datadir='/some/path'" visualizeLagrangeSolution
 if (!exists("datadir")) datadir = '..'
 
-set terminal postscript eps size 4.5,4.5 enhanced color \
-    font 'Helvetica,20' linewidth 2
-set output datadir."/LagrangeSolution.eps"
+set terminal pdfcairo size 4.5in,4.5in enhanced color \
+    font 'Helvetica,14' linewidth 2
+set output datadir."/LagrangeSolution.pdf"
 
 set title "Lagrange Solution"
 
