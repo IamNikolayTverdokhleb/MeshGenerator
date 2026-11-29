@@ -31,7 +31,7 @@ public:
     double calculateK(const double &x, const double &y);/*here we set K(x,y)*/
     double calculateF(const double &x, const double &y);/*here we set F(x,y)*/
 private:
-    int method; /*0 - Штрафы или 1 - Лагранж*/
+    int method; /*0 - penalty method, 1 - Lagrange multipliers*/
     int numberOfElements;
     int numberOfBorderConditions;
     double elementLength;

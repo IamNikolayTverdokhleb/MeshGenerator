@@ -1,5 +1,5 @@
 //
-// Created by Коля on 31.10.2019.
+// Created by Kolya on 31.10.2019.
 //
 #include "meshGenerator.h"
 void meshGenerator::readFile() {
@@ -7,9 +7,9 @@ void meshGenerator::readFile() {
     pointsArray.reserve(12);
     double temp;
 
-    inputFile >> numberOfDimensions; /*Считали число измерений.*/
+    inputFile >> numberOfDimensions; /*Read the number of corner points.*/
 
-    /*Начинаем считывание из файла.*/
+    /*Read the point coordinates from the file.*/
     inputFile >> temp;
     pointsArray.push_back(temp);
     int i{0};
@@ -29,14 +29,14 @@ void meshGenerator::readFile() {
         pointsArray.push_back(temp);
     }
 
-    /*Считали число разбиений по отрезку.*/
+    /*Read the number of elements along a side.*/
     inputFile >> numberOfElements1;
     if(numberOfDimensions == 4) {inputFile >> numberOfElements2;}
-    /*Считали число тип разбиения.*/
+    /*Read the element type.*/
     inputFile >> type;
     inputFile.close();
 
-    // Проверка считывания
+    // Print what was read
     std::cout << "Number of dimensions: " << numberOfDimensions << std::endl;
     /*std::cout << std::endl;
     for (int j = 0; j < 12; ++j) {
@@ -50,11 +50,11 @@ void meshGenerator::readFile() {
 }
 
 void meshGenerator::lineMesh() {
-    double guideX, guideY, guideZ; /*Направляющий вектор*/
+    double guideX, guideY, guideZ; /*Direction vector*/
         guideX = pointsArray[3] - pointsArray[0];
         guideY = pointsArray[4] - pointsArray[1];
         guideZ = pointsArray[5] - pointsArray[2];
-    /*Вычисления точек*/
+    /*Compute the points*/
          meshPointsArray.reserve(numberOfElements1 * 3);
          for (uint64_t k = 0; k <= numberOfElements1*type; ++k) {
              meshPointsArray.push_back(pointsArray[0] + (1.0/type)*(static_cast<double>(k) / numberOfElements1) * guideX);
@@ -62,7 +62,7 @@ void meshGenerator::lineMesh() {
              meshPointsArray.push_back(pointsArray[2] + (1.0/type)*(static_cast<double>(k) / numberOfElements1) * guideZ);
          }
 
-    /*Тестовый вывод на экран*/
+    /*Debug output to the console*/
     /*std::cout << std::endl;
     std::cout << "GuideX = " << guideX << ", GuideY = " << guideY << ", GuideZ = " << guideZ << std::endl;
     std::cout << std::endl;*/
@@ -77,7 +77,7 @@ void meshGenerator::fileOutput() {
     if(numberOfDimensions == 2){
         auto length = meshPointsArray.size();
         outputFile << numberOfElements1 << "  " << \
-            length / 3<< "  " << 2 << "\n"; /*Число элементов - число узлов - количество контуров*/
+            length / 3<< "  " << 2 << "\n"; /*Number of elements - number of nodes - number of contours*/
         outputFile << 1 << "  " << 1 + type << "  ";
         if (type == 1) {
             outputFile << 1 << " " << 3 << "\n";
@@ -86,7 +86,7 @@ void meshGenerator::fileOutput() {
             outputFile << 1 << " " << 4 << " " << 3 <<"\n";
         }
         int i{3};
-        /*Номер элемента - сколько в нем узлов - номера узлов*/
+        /*Element number - number of nodes in it - node numbers*/
         for (int o = 3; o <= numberOfElements1; o++) {
                 outputFile << o << "  " << 1 + type << "  ";
                 if (type == 1) {
@@ -134,8 +134,8 @@ void meshGenerator::fileOutput() {
         }
         outputFile << 2 << "  " << meshPointsArray[length-3] << " " << \
             meshPointsArray[length-2] << " " << meshPointsArray[length-1] << "\n";
-        outputFile << 1 << "  " << 1 << "\n";/*Число контурных точек в каждом контуре*/
-        outputFile << 1 << "\n" << 2 << "\n";/*Номера узлов контурных точек*/
+        outputFile << 1 << "  " << 1 << "\n";/*Number of contour points in each contour*/
+        outputFile << 1 << "\n" << 2 << "\n";/*Node numbers of the contour points*/
     }
     outputFile.close();
 }
@@ -145,7 +145,7 @@ void meshGenerator::twoDimensionalMesh() {
     /*this creates countur points*/
     system("rm ../Mesh.txt");
     for (int i = 0; i < 4; ++i) {
-        double guideX, guideY, guideZ; /*Направляющий вектор*/
+        double guideX, guideY, guideZ; /*Direction vector*/
         if(i!= 3) {
             guideX = pointsArray[i * 3 + 3] - pointsArray[i * 3];
             guideY = pointsArray[i * 3 + 4] - pointsArray[i * 3 + 1];
