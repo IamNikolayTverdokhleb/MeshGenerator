@@ -7,7 +7,7 @@
 #include <vector>
 #include "meshGenerator.h"
 #include <cmath>
-#include "/usr/local/Cellar/eigen/3.3.7/include/eigen3/Eigen/Dense"
+#include <Eigen/Dense>
 using namespace Eigen;
 struct borderCondition{
     int n;
