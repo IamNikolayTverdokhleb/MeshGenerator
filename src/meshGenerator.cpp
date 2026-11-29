@@ -222,7 +222,7 @@ void meshGenerator::twoDimensionalMesh() {
     }
     CNEWoutputFile.close();*/
     system("rm ../Mesh.eps");
-    system("../visualizeMesh");
+    system("../src/scripts/visualizeMesh");
     system("open ../Mesh.eps");
 }
 

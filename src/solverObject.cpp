@@ -140,12 +140,12 @@ void solverObject::solveSystem(){
 void solverObject::visualizeSolution(){
     if(method == 0){
         system("rm ../PenaltySolution.eps");
-        system("../visualizePenaltySolution");
+        system("../src/scripts/visualizePenaltySolution");
         system("open ../PenaltySolution.eps");
     }
     else {
         system("rm ../LagrangeSolution.eps");
-        system("../visualizeLagrangeSolution");
+        system("../src/scripts/visualizeLagrangeSolution");
         system("open ../LagrangeSolution.eps");
     }
 }

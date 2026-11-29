@@ -1,0 +1,20 @@
+#!/usr/bin/env gnuplot
+# Folder with the data files and output plot. Defaults to the parent of the
+# current directory, because the programs run from build/.
+# Override with: gnuplot -e "datadir='/some/path'" visualizeMesh3D
+if (!exists("datadir")) datadir = '..'
+
+set terminal postscript eps size 4.5,4.5 enhanced color \
+    font 'Helvetica,20' linewidth 2
+set output datadir."/Mesh.eps"
+set xlabel '{/Helvetica-Oblique x}'
+set ylabel '{/Helvetica-Oblique y}'
+set title "Mesh."
+
+set xrange [:]
+set yrange [:]
+set zrange [:]
+set ticslevel 0
+set hidden3d
+splot datadir."/Mesh.txt" u 1:2:3 with lines title ''
+

@@ -19,7 +19,8 @@ linear algebra. Boundary conditions can be applied either with the
 ├── README.md
 ├── src/
 │   ├── meshGenerator.h/.cpp    # reads geometry, builds line / 2D meshes
-│   └── solverObject.h/.cpp     # assembles and solves the FEM system
+│   ├── solverObject.h/.cpp     # assembles and solves the FEM system
+│   └── scripts/                # gnuplot scripts that plot the results
 └── test/
     ├── test_meshgenerator.cpp  # program: builds a 2D mesh
     └── test_solver.cpp         # program: solves the 1D problem
@@ -42,8 +43,12 @@ and `test_solver`.
 - A C++17 compiler (Clang, GCC or MSVC)
 - CMake ≥ 3.16
 - Eigen ≥ 3.3, header-only. Install it with your package manager
-  (`brew install eigen`, `sudo apt install libeigen3-dev`), or let CMake
-  download it automatically (the default when it isn't found).
+  (`sudo port install eigen3` with MacPorts, `brew install eigen`,
+  `sudo apt install libeigen3-dev`), or let CMake download it
+  automatically (the default when it isn't found).
+- Optional, for plots: [gnuplot](http://www.gnuplot.info)
+  (`sudo port install gnuplot`, `brew install gnuplot`,
+  `sudo apt install gnuplot`).
 
 ## Build
 
@@ -129,12 +134,26 @@ Each line describes `alpha · u + beta · K · u' = gamma` at node `node`
 
 ### Plotting
 
-After solving, the program calls the external scripts
-`../visualizePenaltySolution` or `../visualizeLagrangeSolution` (and
-`../visualizeMesh` for the 2D mesh), then opens the `.eps` file with
-`open`, so it works on macOS only. These scripts aren't part of the
-repository; without them only the plotting step fails, and
-`Solution.txt` is still written.
+When they finish, the programs run a gnuplot script from `src/scripts/`
+and open the resulting `.eps` file with `open` (macOS):
+
+| Script | Plots | Writes |
+|--------|-------|--------|
+| `visualizePenaltySolution`  | `Solution.txt` (penalty method)  | `PenaltySolution.eps` |
+| `visualizeLagrangeSolution` | `Solution.txt` (Lagrange method) | `LagrangeSolution.eps` |
+| `visualizeMesh`             | `Mesh.txt`, as points            | `Mesh.eps` |
+| `visualizeMesh3D`           | `Mesh.txt`, as a 3D wireframe (not called by the code) | `Mesh.eps` |
+
+The scripts read and write files in the folder `datadir`, which defaults
+to `..`, the project root when run from `build/`. To run one by hand
+from the project root:
+
+```bash
+gnuplot -e "datadir='.'" src/scripts/visualizeMesh
+```
+
+Without gnuplot only the plotting step fails; the `.txt` results are
+still written.
 
 ## Known limitations
 

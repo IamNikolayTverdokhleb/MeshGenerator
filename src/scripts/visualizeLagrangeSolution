@@ -1,0 +1,14 @@
+#!/usr/bin/env gnuplot
+# Folder with the data files and output plot. Defaults to the parent of the
+# current directory, because the programs run from build/.
+# Override with: gnuplot -e "datadir='/some/path'" visualizeLagrangeSolution
+if (!exists("datadir")) datadir = '..'
+
+set terminal postscript eps size 4.5,4.5 enhanced color \
+    font 'Helvetica,20' linewidth 2
+set output datadir."/LagrangeSolution.eps"
+
+set title "Lagrange Solution"
+
+plot  [:] [:] datadir."/Solution.txt" using 1:2 with lines lw 2 lt rgb 'black' title ' '
+
