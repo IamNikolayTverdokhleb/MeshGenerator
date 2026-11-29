@@ -1,4 +1,5 @@
 #include "solverObject.h"
+#include <cstdlib>
 
 void solverObject::setSystem() {
     std::string fileName = "../inputFile.txt";
@@ -102,7 +103,12 @@ double solverObject::calculateF(const double &x, const double &y) {
 }
 
 void solverObject::setBorderConditions() {
-    std::ifstream inputFile("../borderConditions.txt",std::ios_base::in);
+    const std::string fileName = "../borderConditions.txt";
+    std::ifstream inputFile(fileName,std::ios_base::in);
+    if (!inputFile.is_open()) {
+        std::cerr << "Error: cannot open " << fileName << std::endl;
+        std::exit(EXIT_FAILURE);
+    }
     inputFile >> method;
     while(!inputFile.eof()) {
         borderCondition bc{};

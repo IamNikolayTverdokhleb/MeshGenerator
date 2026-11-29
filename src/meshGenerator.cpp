@@ -2,8 +2,13 @@
 // Created by Kolya on 31.10.2019.
 //
 #include "meshGenerator.h"
+#include <cstdlib>
 void meshGenerator::readFile() {
     std::ifstream inputFile(fileName,std::ios_base::in);
+    if (!inputFile.is_open()) {
+        std::cerr << "Error: cannot open " << fileName << std::endl;
+        std::exit(EXIT_FAILURE);
+    }
     pointsArray.reserve(12);
     double temp;
 
